@@ -36,15 +36,30 @@ def checksum(data):
     """RFC 1071 Internet checksum of `data` (bytes): the one's complement of the
     one's-complement sum of its 16-bit big-endian words, padding an odd byte with 0.
     Chapter 5, Section 5.3.2 works one by hand."""
-    # TODO
-    raise NotImplementedError
+    total = 0 #default
+    #append byte 0 if uneven
+    if (len(data) % 2 != 0):
+        data = data + b'\x00'
+    for i in range(0, len(data),2):
+        total += (data[i]<<8)+ data[i+1] #in words now and total
+    while (total >> 16):
+        total = (total >> 16) + (total & 0xFFFF) #overflow added back
+    total = ~total & 0xFFFF #ones complement
+    return total
 
 
 def encode(flags, seq, ack, payload=b""):
     """Return one complete segment: the 16-byte header (CHECKSUM computed over the
     header with CHECKSUM zero, plus the payload) followed by the payload."""
-    # TODO
-    raise NotImplementedError
+    checksumData = 0 #initialize to zero
+    length = len(payload) + HEADER_SIZE #total segment length
+    headerChecksumZero = HEADER.pack(VERSION ,flags, 0, seq, ack, length, checksumData) #header with CHECKSUM zero
+    combined_bytes = headerChecksumZero + payload #header with CHECKSUM zero, plus the payload
+    checksumData = checksum(combined_bytes) #CHECKSUM computed over the header with CHECKSUM zero, plus the payload
+    headerChecksum = HEADER.pack(VERSION, flags, 0, seq, ack, length, checksumData)#header with computed checksum
+    segment_bytes = headerChecksum + payload #one complete segment
+    return segment_bytes
+
 
 
 class Invalid(Exception):
@@ -59,5 +74,25 @@ def decode(datagram):
     """Return (flags, seq, ack, payload) for a valid segment. Otherwise raise
     Invalid with the reason, applying the checks of Specification Section 6.1
     in that order."""
-    # TODO
-    raise NotImplementedError
+    if len(datagram) < HEADER_SIZE:
+        raise Invalid("short")#too small/incomplete datagram
+    elif checksum(datagram) != 0:
+        raise Invalid("checksum")#corrupted checksum or wrong destination
+    else:
+        version, flags, reserved, seq, ack, length, checksumData = HEADER.unpack(datagram[:HEADER_SIZE]) #unpack header
+        if (version != 1):
+            #version is nonvalid
+            raise Invalid("header")
+        elif (length != len(datagram)):
+            #wrong length, missing or extra bytes
+            raise Invalid("header")
+        elif (length - HEADER_SIZE > MAX_PAYLOAD):
+            #cannot accept more
+            raise Invalid("header")
+        elif (flags & ~(ACK|FIN|SYN) != 0) or (flags == 0):
+            #nonvalid flag
+            raise Invalid("header")
+        else:
+            #nothing is wrong, valid segment
+            payload = datagram[HEADER_SIZE:]
+            return (flags, seq, ack, payload)
