@@ -52,7 +52,7 @@ def encode(flags, seq, ack, payload=b""):
     """Return one complete segment: the 16-byte header (CHECKSUM computed over the
     header with CHECKSUM zero, plus the payload) followed by the payload."""
     checksumData = 0 #initialize to zero
-    length = len(payload) + HEADER_SIZE #total segment length
+    length = len(payload)
     headerChecksumZero = HEADER.pack(VERSION ,flags, 0, seq, ack, length, checksumData) #header with CHECKSUM zero
     combined_bytes = headerChecksumZero + payload #header with CHECKSUM zero, plus the payload
     checksumData = checksum(combined_bytes) #CHECKSUM computed over the header with CHECKSUM zero, plus the payload
@@ -83,7 +83,7 @@ def decode(datagram):
         if (version != 1):
             #version is nonvalid
             raise Invalid("header")
-        elif (length != len(datagram)):
+        elif ((length + HEADER_SIZE) != len(datagram)):
             #wrong length, missing or extra bytes
             raise Invalid("header")
         elif (length - HEADER_SIZE > MAX_PAYLOAD):
