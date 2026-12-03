@@ -317,7 +317,7 @@ def accept(listener):
     }
 
     # acknowledge connector SYN
-    packet = etpt.encode(etpt.ACK, 1, 1, b"")
+    packet = etpt.encode(etpt.SYN|etpt.ACK, 1, 1, b"")
     sock.sendto(packet, peer)
 
     counters["segments_sent"] += 1
@@ -354,7 +354,7 @@ def connect(host, port):
 
         "snd_next": 0,
         "base": 0,
-        "rcv_next": 1,
+        "rcv_next": 0,
 
         "outstanding": {},
         "timer_start": None,
