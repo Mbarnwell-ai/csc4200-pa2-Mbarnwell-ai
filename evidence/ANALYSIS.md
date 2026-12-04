@@ -7,8 +7,8 @@ PA2 brief, Section 4.3._
 
 ## Our profile and how we measured
 
-_Paste the output of `python3 ~/csc4200-course/project/pa2/etpt_relay.py
---show-profile OWNER` (the repository owner's username), the commit `make measure` recorded, and anything
+profile for mbarnwell-ai: one-way delay 15 ms, bottleneck rate 3000 kbit/s, queue 100 datagrams, seed 3435843180
+the commit `make measure` recorded, and anything
 unusual about your runs._
 
 ## Facts
