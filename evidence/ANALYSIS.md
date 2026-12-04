@@ -37,12 +37,21 @@ payload's sum (your own code may compute that part; say so). Finally: UDP
 already has a checksum, so why does ETP-T need its own? (Think about where the
 relay sits.)_
 
+frame 1: 01 01 0000 00000000 00000000 0000 fefe  version = 0x01, flag = SYN =0x01, reserved = 0x0000, SEQ = 0x0000, ACK = 0x0000, LENGTH = 0x0000, Checksum = FEFE
+frame 2: 01 02 0000 00000001 00000001 0000 fefb  version = 0x01, flag = ACK =0x02, reserved = 0x0000, SEQ = 0x0001, ACK = 0x0001, LENGTH = 0x0000, Checksum = FEFB
+frame 3: 01 02 0000 00000001 00000001 0400 4F6B version = 0x01, flag = ACK =0x02, reserved = 0x0000, SEQ = 0x0001, ACK = 0x0001, LENGTH = 0x0400, Checksum = 4F6B
+use code to compute, code given in checksum_test
+ETP-T needs a checksum to validate its own structure, not only did it arrive intact but 
+
+
 ## Q2. The window and the bandwidth-delay product
 
 _Describe your loss-0 curve. Compare it, window by window, with
 min(W x stop-and-wait goodput, bottleneck capacity for file data). Where does it
 stop growing, and how does that compare with w_fill_segments? Your plateau is
 what fraction of the capacity line, and where does the rest go?_
+
+
 
 ## Q3. Stop-and-wait
 
