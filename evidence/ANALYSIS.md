@@ -7,9 +7,7 @@ PA2 brief, Section 4.3._
 
 ## Our profile and how we measured
 
-profile for mbarnwell-ai: one-way delay 15 ms, bottleneck rate 3000 kbit/s, queue 100 datagrams, seed 3435843180
-the commit `make measure` recorded, and anything
-unusual about your runs._
+Profile for team5: one-way delay 30 ms, bottleneck 4000 kbit/s, queue 100. Commit 97b425a7cf (uncommitted changes!). Nothing usual about the runs.
 
 ## Facts
 
@@ -19,8 +17,8 @@ places; units as named. Do not change the key names or the `etpt-facts` label:
 a script reads this block._
 
 ```etpt-facts
-profile_delay_ms:          # one-way delay d from your profile, ms
-profile_rate_kbps:         # bottleneck rate R from your profile, kbit/s
+profile_delay_ms:   30       # one-way delay d from your profile, ms
+profile_rate_kbps:  4000       # bottleneck rate R from your profile, kbit/s
 d_trans_ms:                # transmission delay of one full segment, L/R, ms
 sw_predicted_kbps:         # predicted stop-and-wait goodput, kbit/s
 w_fill_segments:           # window that just fills the link, segments
