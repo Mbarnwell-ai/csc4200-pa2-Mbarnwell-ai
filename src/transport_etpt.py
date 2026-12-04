@@ -67,7 +67,8 @@ def handle_datagram(conn, deadline=None):
             return False
         wait_time = min(wait_time, deadline_remaining)
 
-    if wait_time < 0:
+    # zero or negative wait time 
+    if wait_time <= 0:
         wait_time = 0.001
 
     conn["sock"].settimeout(wait_time)
@@ -288,6 +289,8 @@ def accept(listener):
         if sequence != 0 or len(payload) != 0:
             continue
 
+        # count SYN accepted
+        counters["segments_received"] += 1
         break
 
     conn = {
