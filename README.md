@@ -3,7 +3,7 @@
 **Team:** Maddison Barnwell Mbarnwell-ai CSC 5200  
 Ainslee Davenport ARDavenport CSC 4200  
 **Language:** Python
-**Our profile:** _one-way delay 15 ms, bottleneck 3000 kbit/s  
+**Our profile:** profile for team5: one-way delay 30 ms, bottleneck rate 4000 kbit/s, queue 100 datagrams
 **Submitted commit:** _the SHA you paste into Canvas_
 
 ## Build and run
