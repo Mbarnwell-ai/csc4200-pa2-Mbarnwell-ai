@@ -49,10 +49,44 @@ def handle_datagram(conn, deadline=None):
     # wait for and process one UDP packet or one timer event
 
     now = time.monotonic()
+    
+    if conn["outstanding"] and conn["timer_start"] is not None:
+        if now - conn["timer_start"] >= conn["rto"]:
+
+            conn["counters"]["timeouts"] += 1
+
+            if conn["consecutive_timeouts"] >= etpt.MAX_RETRIES:
+                raise TransportError("maximum retries reached")
+
+            conn["consecutive_timeouts"] += 1
+            conn["rto"] = min(
+                etpt.MAX_RTO,
+                conn["rto"] * 2
+            )
+
+            for sequence in sorted(conn["outstanding"]):
+                segment = conn["outstanding"][sequence]
+
+                packet = etpt.encode(
+                    segment["flags"],
+                    sequence,
+                    conn["rcv_next"],
+                    segment["payload"]
+                )
+
+                conn["sock"].sendto(packet, conn["peer"])
+                conn["counters"]["segments_sent"] += 1
+                conn["counters"]["retransmissions"] += 1
+
+                segment["retransmitted"] = True
+
+            conn["timer_start"] = time.monotonic()
+            now = conn["timer_start"]
+
 
     if conn["outstanding"]:
         timer_end = conn["timer_start"] + conn["rto"]
-        wait_time = max(0, timer_end - now)
+        wait_time = max(0.001, timer_end - now)
     else:
         wait_time = conn["idle_timeout"]
 
@@ -75,45 +109,10 @@ def handle_datagram(conn, deadline=None):
 
     try:
         datagram, address = conn["sock"].recvfrom(65536)
-
-    except socket.timeout:
+    except (socket.timeout, BlockingIOError):
         now = time.monotonic()
-
         if now - conn["last_peer_datagram"] >= conn["idle_timeout"]:
             raise TransportError("peer idle timeout")
-
-        if conn["outstanding"]:
-            if now - conn["timer_start"] >= conn["rto"]:
-
-                conn["counters"]["timeouts"] += 1
-
-                if conn["consecutive_timeouts"] >= etpt.MAX_RETRIES:
-                    raise TransportError("maximum retries reached")
-
-                conn["consecutive_timeouts"] += 1
-                conn["rto"] = min(
-                    etpt.MAX_RTO,
-                    conn["rto"] * 2
-                )
-
-                for sequence in sorted(conn["outstanding"]):
-                    segment = conn["outstanding"][sequence]
-
-                    packet = etpt.encode(
-                        segment["flags"],
-                        sequence,
-                        conn["rcv_next"],
-                        segment["payload"]
-                    )
-
-                    conn["sock"].sendto(packet, conn["peer"])
-                    conn["counters"]["segments_sent"] += 1
-                    conn["counters"]["retransmissions"] += 1
-
-                    segment["retransmitted"] = True
-
-                conn["timer_start"] = time.monotonic()
-
         return True
 
     try:

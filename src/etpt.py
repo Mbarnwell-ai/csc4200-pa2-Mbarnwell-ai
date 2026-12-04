@@ -83,11 +83,11 @@ def decode(datagram):
         if (version != 1):
             #version is nonvalid
             raise Invalid("header")
-        elif ((length + HEADER_SIZE) != len(datagram)):
-            #wrong length, missing or extra bytes
-            raise Invalid("header")
         elif (length > MAX_PAYLOAD):
             #cannot accept more
+            raise Invalid("header")
+        elif ((length + HEADER_SIZE) != len(datagram)):
+            #wrong length, missing or extra bytes
             raise Invalid("header")
         else:
             #nothing is wrong, valid segment

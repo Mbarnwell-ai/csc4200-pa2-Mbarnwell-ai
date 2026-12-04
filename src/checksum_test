@@ -1,0 +1,19 @@
+import struct
+import etpt
+
+VERSION = 1
+HEADER = struct.Struct("!BBHIIHH")    # VERSION, FLAGS, RESERVED, SEQ, ACK, LENGTH, CHECKSUM
+HEADER_SIZE = HEADER.size              # 16
+
+headerChecksumZero = HEADER.pack(VERSION ,etpt.ACK, 0, 1, 1, 19, 0) #header with CHECKSUM zero
+payload = b"\x00\x00\x00\x00\x00\x00\x00\x0bGo Eagles!\n" #recreated payload
+checksumData = headerChecksumZero + payload #combined
+checksum = etpt.checksum(checksumData) #checksum value
+headerChecksum = HEADER.pack(VERSION ,etpt.ACK, 0, 1, 1, 19, checksum) #header with CHECKSUM
+print(f"Calculated Checksum: {hex(checksum)}")
+assert checksum == 0x4c3b, f"Expected 0x4c3b, got {hex(checksum)}"
+segment = headerChecksum + payload #complete segment
+checksum = etpt.checksum(segment) #checksum value of segment
+print(f"Calculated Checksum: {hex(checksum)}")
+assert checksum == 0, f"Expected 0, got {hex(checksum)}"
+print("Done")
