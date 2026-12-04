@@ -68,7 +68,7 @@ def handle_datagram(conn, deadline=None):
         wait_time = min(wait_time, deadline_remaining)
 
     if wait_time < 0:
-        wait_time = 0
+        wait_time = 0.001
 
     conn["sock"].settimeout(wait_time)
 

@@ -77,7 +77,7 @@ def decode(datagram):
     if len(datagram) < HEADER_SIZE:
         raise Invalid("short")#too small/incomplete datagram
     elif checksum(datagram) != 0:
-        raise Invalid("checksum")#corrupted checksum or wrong destination
+        raise Invalid("checksum")#corrupted checksum
     else:
         version, flags, reserved, seq, ack, length, checksumData = HEADER.unpack(datagram[:HEADER_SIZE]) #unpack header
         if (version != 1):
@@ -86,11 +86,8 @@ def decode(datagram):
         elif ((length + HEADER_SIZE) != len(datagram)):
             #wrong length, missing or extra bytes
             raise Invalid("header")
-        elif (length - HEADER_SIZE > MAX_PAYLOAD):
+        elif (length > MAX_PAYLOAD):
             #cannot accept more
-            raise Invalid("header")
-        elif (flags & ~(ACK|FIN|SYN) != 0) or (flags == 0):
-            #nonvalid flag
             raise Invalid("header")
         else:
             #nothing is wrong, valid segment
