@@ -19,12 +19,12 @@ a script reads this block._
 ```etpt-facts
 profile_delay_ms:   30       # one-way delay d from your profile, ms
 profile_rate_kbps:  4000       # bottleneck rate R from your profile, kbit/s
-d_trans_ms:                # transmission delay of one full segment, L/R, ms
-sw_predicted_kbps:         # predicted stop-and-wait goodput, kbit/s
-w_fill_segments:           # window that just fills the link, segments
-sw_measured_kbps:          # median goodput at W = 1, loss 0, from your CSV
-plateau_kbps:              # highest median goodput at loss 0, from your CSV
-plateau_window:            # the W at which it occurred (on a tie, the smaller W)
+d_trans_ms:    2.08            # transmission delay of one full segment, L/R, ms
+sw_predicted_kbps:  131.96       # predicted stop-and-wait goodput, kbit/s
+w_fill_segments:   29.85        # window that just fills the link, segments
+sw_measured_kbps:   119.1       # median goodput at W = 1, loss 0, from your CSV
+plateau_kbps:       3512.0       # highest median goodput at loss 0, from your CSV
+plateau_window:      64      # the W at which it occurred (on a tie, the smaller W)
 ```
 
 ## Q1. Your segments on the wire
