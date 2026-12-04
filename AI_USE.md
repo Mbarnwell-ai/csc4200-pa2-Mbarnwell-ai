@@ -1,10 +1,4 @@
 # AI Use Disclosure — PA2
-
-_Generative AI is allowed on PA2 as a tutor, reviewer, debugging partner and
-helper with tooling. It is not allowed to be the author of your work. See the PA2
-brief, "AI, Authorship and You". Fill in every section. "None" is an acceptable
-answer only if it is true._
-
 ## 1. Did you use generative AI on this assignment?
 
 - [ ] No. None of us used any generative AI tool for any part of PA2.
@@ -25,7 +19,7 @@ whole conversations, but keep them in case you are asked._
 
 | # | Who | What was asked (summary) | What was used from the answer | What was changed or rejected | How it was checked |
 |---|---|---|---|---|---|
-| 1 | Maddison Barnwell | Explain checksum order of operations and debug my etpt code and understand Ainslee's transport code | I changed my syntax to work with integers treated as binary strings | After comparing ETP/T specifications with transport code and the make check failing most of the tests, the ai suggestion to change an increase of 1 to len(payload) and a rcv_next to 1 instead of 0. It was rejected because it did not help and was wrong. Further examination revealed the issue lied in the checksum function: including the HEADER_SIZE in the wrong code and lacking it in another section, messing up the transport| It was checked by ETP/T specifications, make check, and talking with Ainslee |
+| 1 | Maddison Barnwell | Explain checksum order of operations and debug my etpt code and understand Ainslee's transport code | I changed my syntax to work with integers treated as binary strings | After comparing ETP/T specifications with transport code and the make check failing most of the tests, the AI suggested to change snd_next from an increase of 1 to len(payload) and a rcv_next to 1 instead of 0. It was rejected because it did not help and was wrong. Further examination revealed the issue lied in the checksum function: including the HEADER_SIZE in the wrong code and lacking it in another section, messing up the transport| It was checked by ETP/T specifications, make check, and talking with Ainslee |
 | 2 | | | | | |
 
 ## 4. Where AI-produced material remains
