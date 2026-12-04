@@ -8,13 +8,13 @@ answer only if it is true._
 ## 1. Did you use generative AI on this assignment?
 
 - [ ] No. None of us used any generative AI tool for any part of PA2.
-- [ ] Yes, as described below.
+- [X] Yes, as described below.
 
 ## 2. Statement (the syllabus form)
 
-> The author acknowledges the utilization of _[tool name]_, a language model
-> developed by _[provider]_, in the preparation of this assignment. _[Tool name]_
-> was employed in the following manner(s) within this assignment: _[for example:
+> The author acknowledges the utilization of Gemini, a language model
+> developed by Google, in the preparation of this assignment. Gemini
+> was employed in the following manner(s) within this assignment: debugging etpt.py and transport_etpt.py along with confirming they meet specifications, understanding checksum,  _[for example:
 > explaining RFC 6298; reviewing my window code; debugging a timer;
 > suggesting test cases; editing DESIGN.md for clarity]_.
 
@@ -25,13 +25,15 @@ whole conversations, but keep them in case you are asked._
 
 | # | Who | What was asked (summary) | What was used from the answer | What was changed or rejected | How it was checked |
 |---|---|---|---|---|---|
-| 1 | | | | | |
+| 1 | Maddison Barnwell | Explain checksum order of operations and debug my etpt code and understand Ainslee's transport code | I changed my syntax to work with integers treated as binary strings | After comparing ETP/T specifications with transport code and the make check failing most of the tests, the ai suggestion to change an increase of 1 to len(payload) and a rcv_next to 1 instead of 0. It was rejected because it did not help and was wrong. Further examination revealed the issue lied in the checksum function: including the HEADER_SIZE in the wrong code and lacking it in another section, messing up the transport| It was checked by ETP/T specifications, make check, and talking with Ainslee |
 | 2 | | | | | |
 
 ## 4. Where AI-produced material remains
 
 _List each file and function (or document section) that still contains code or
 text an AI tool generated, even after you edited it. If none, say none._
+I did not copy and paste any code, but I did change my code to match suggestions.
+etpt.py
 
 ## 5. One thing the AI got wrong — or how you checked it
 
@@ -40,3 +42,4 @@ did not fit the specification, and how you caught it. If you found nothing wrong
 say so and describe how you checked (a test you ran, the part of the
 specification you compared it with). If you did not use AI, describe one thing
 you got wrong yourself and how you caught it._
+When debugging the etpt file, AI was trying to use TCP specifications instead of ETP/T. So, the tests failed when I ran them with its TCP suggestions, hiding the original reason for the tests failing, the errors in etpt. The AI incorrectly claimed the issue was in the transport when it turns out it was in etpt in how the header size was handled. The length of checksum was the length of the payload, and the length of the datagram was length of payload plus header size. I had it switched. The AI was wanting to change some specifications that were right for the ETP/T. It was caught by the make check and fixed by referencing the ETP/T specications and talking to Ainslee.
