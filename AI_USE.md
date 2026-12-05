@@ -8,14 +8,10 @@
 
 > The author acknowledges the utilization of Gemini, a language model
 > developed by Google, in the preparation of this assignment. Gemini
-> was employed in the following manner(s) within this assignment: debugging etpt.py and transport_etpt.py along with confirming they meet specifications, understanding checksum, Wireshark steps for the capture, checking DI  _[for example:
-> explaining RFC 6298; reviewing my window code; debugging a timer;
-> suggesting test cases; editing DESIGN.md for clarity]_.
+> was employed in the following manner(s) within this assignment: debugging etpt.py and transport_etpt.py along with confirming they meet specifications, understanding checksum, Wireshark steps for the capture, checking DI, grammar and accuracy on the Design.md, etc.
 
 ## 3. Log
 
-_One row per substantive interaction, by any team member. Summaries are fine; you do not need to paste
-whole conversations, but keep them in case you are asked._
 
 | # | Who | What was asked (summary) | What was used from the answer | What was changed or rejected | How it was checked |
 |---|---|---|---|---|---|
@@ -23,20 +19,12 @@ whole conversations, but keep them in case you are asked._
 | 2 |Maddison Barnwell | Extensive debugging of etpt and transport_etpt along with checking specifications are meet| Some minor changes were made to make the code completely compliant with ETPT specifications | Some suggestions were unnecessary or wrong for the specifications | The ETPT specifications and PA2 debrief were referenced to confirm specifications or reject additions|
 | 3 |Ainslee Davenport | Explaing concepts for the code and logic | I used it to better understand the requirements | Some of the answers were not relevant to the project | I had to check against the brief and specification and the provided template code|
 | 4 |Ainslee Davenport | Code review and suggestions when my code was not working correctly | Changes to the code based on the answers, but nothing copy and pasted | Some of the answers were not relevant to the project | I had to check against the brief and specification and the provided template code |
+| 5 | Maddison Barnwell | Upload the Design.md to check grammar and accuracy| I used its feedback as a grader |  I added more detail to the thin answers when gaps were pointed out | I checked it against the debrief and ETPT specifications |
 
 ## 4. Where AI-produced material remains
 
-_List each file and function (or document section) that still contains code or
-text an AI tool generated, even after you edited it. If none, say none._
-I did not copy and paste any code, but I did change my code to match suggestions.
-etpt.py
-transport_etpt.py
+I did not copy and paste any code, but I did change my code to match suggestions. Thus, etpt.py and transport_etpt.py may contained AI generated code.
 
 ## 5. One thing the AI got wrong — or how you checked it
 
-_Describe one answer, suggestion or piece of code that was wrong, misleading or
-did not fit the specification, and how you caught it. If you found nothing wrong,
-say so and describe how you checked (a test you ran, the part of the
-specification you compared it with). If you did not use AI, describe one thing
-you got wrong yourself and how you caught it._
 When debugging the etpt file, AI was trying to use TCP specifications instead of ETP/T. So, the tests failed when I ran them with its TCP suggestions, hiding the original reason for the tests failing, the errors in etpt. The AI incorrectly claimed the issue was in the transport when it turns out it was in etpt in how the header size was handled. The length field of checksum header was the length of the payload, not the length of the payload plus header size. The AI was wanting to change some specifications that were right for the ETP/T. It was caught by the make check and fixed by referencing the ETP/T specifications and talking to Ainslee.
