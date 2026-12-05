@@ -1,9 +1,5 @@
 # PA2 Analysis
 
-_Your evidence is `evidence/measurements.csv` and `evidence/throughput.svg` (from
-`make measure`) and `evidence/pa2-capture.pcap`. Every number below comes from
-those files and from your own profile. Formulas and their symbols are in the
-PA2 brief, Section 4.3._
 
 ## Our profile and how we measured
 
