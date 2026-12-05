@@ -36,9 +36,12 @@ or corrupted is ignored.
 _How you compute SRTT, RTTVAR and RTO. Which segments give RTT samples and which
 do not (Karn), and how you know. How the RTO behaves after a timeout._
 
-INIT_RTO = 0.5 seconds at the beginning. For an eligible sample, SRTT is initialized to the sample and RTTVAR is initialized to half of the sample.
+INIT_RTO = 0.5 seconds at the beginning. First sample, R: SRTT = R and RTTVAR = R/2
+Later samples: Update RTTVAR = 3/4 * RTTVAR + 1/4 * |SRTT − R|, then SRTT = 7/8 * SRTT + 1/8 * R
 
-It samples only the segment immediately below an ACK that advances the base, and skips a segment marked retransmitted, following Karn’s rule.
+To get the RTT samples, record the send time for each segment. If it was never retransmitted, compute the sample as ACK arrival time − segment send time.
+
+It samples only the segment immediately below an ACK that advances the base, and skips a segment marked retransmitted, following Karn’s rule, which is skip it if it was retransmitted, because you can’t tell which transmission the ACK confirms.
 
 After a timeout, RTO doubles up to MAX_RTO and retry limit is checked before retransmission.
 
@@ -53,7 +56,7 @@ Cumulative ACKs: After each sequence-consuming segment, the receiver sends a pur
 
 Duplicates: If the sequence number is below rcv_next, the receiver counts the segment as a duplicate, does not deliver its payload again, and ACKs the current rcv_next. 
 
-Out-of-order segments: If the sequence number is above rcv_next, the receiver counts and discards the segment instead of buffering it, then ACKs rcv_next.
+Out-of-order segments: If the sequence number is above rcv_next, the receiver counts and discards the segment instead of buffering it, then ACKs rcv_next. This is Go-Back-N. The cumulative ACK tells the sender which segment is still missing, then the sender retransmits outstanding segments after timeout.
 
 ## 6. Opening and closing
 
