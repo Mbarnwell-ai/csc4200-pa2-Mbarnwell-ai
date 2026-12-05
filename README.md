@@ -24,6 +24,7 @@ _Be specific and honest. Paste the `Execution: N / 30 points` and `Build and
 repository: N / 10` lines from `make check`. List any test that fails and what
 you believe the cause is. Known limitations go here, not in a footnote. An
 honest "S10 fails because ..." earns more than silence._
+'''
 ETP-T self-check 1.1 (2026-11-09)  --  /home/student/csc4200-work/csc4200-pa2-Mbarnwell-ai
 
 Sender tests (your etpt-send; a scripted receiver)
@@ -63,7 +64,7 @@ Evidence and documents
   - ANALYSIS.md: every etpt-facts field is filled in (values are checked at grading)
 
 Execution: 30 / 30 points
-
+'''
 Sometimes S06 will fail due to jitter caused by calling the sockets and python APIs. It passes more often than it fails and Dr. Brown said, "It is possible to have an anomaly on occasion." It could be further minimized by adding a small buffer to absorb OS scheduling jitter, but it was left out since it was not part of the specifications.
 
 ## Who did what
@@ -71,8 +72,8 @@ Sometimes S06 will fail due to jitter caused by calling the sockets and python A
 _One short paragraph or table per member: what each of you designed, wrote, tested
 and measured. Commit under your own name, so the history agrees with this. Every
 member must still be able to explain every part._
-|Maddison Barnwell| etpt.py code, README, DESIGNME Q1,2,& 8, filled in AI_USE sections (except for where Ainslee logged her usage), debugged both files, and ANALYSIS|
-|Ainslee Davenport| transport_etpt.py, DESIGNME Q3-7, logged AI usage, debugged both files|
+|Maddison Barnwell| etpt.py code, README, DESIGN Q1,2,& 8, filled in AI_USE sections (except for where Ainslee logged her usage), debugged both files, and ANALYSIS|
+|Ainslee Davenport| transport_etpt.py, DESIGN Q3-7, logged AI usage, debugged both files|
 
 ## Files
 
