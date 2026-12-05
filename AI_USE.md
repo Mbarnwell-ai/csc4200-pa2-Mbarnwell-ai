@@ -20,7 +20,7 @@ whole conversations, but keep them in case you are asked._
 | # | Who | What was asked (summary) | What was used from the answer | What was changed or rejected | How it was checked |
 |---|---|---|---|---|---|
 | 1 | Maddison Barnwell | Explain checksum order of operations and debug my etpt code and understand Ainslee's transport code | I changed my syntax to work with integers treated as binary strings | After comparing ETP/T specifications with transport code and the make check failing most of the tests, the AI suggested to change snd_next from an increase of 1 to len(payload) and a rcv_next to 1 instead of 0. It was rejected because it did not help and was wrong. Further examination revealed the issue lied in the checksum function: including the HEADER_SIZE in the length when it should have just been length of payload, messing up the transport| It was checked by ETP/T specifications, make check, and talking with Ainslee |
-| 2 | | | | | |
+| 2 |Maddison Barnwell | Extensive debugging of etpt and transport_etpt along with checking specifications are meet| Some minor changes were made to make the code completely compliant with ETPT specifications | Some suggestions were unnecessary or wrong for the specifications | The ETPT specifications and PA2 debrief were referenced to confirm specifications or reject additions|
 
 ## 4. Where AI-produced material remains
 
