@@ -73,6 +73,8 @@ _One short paragraph or table per member: what each of you designed, wrote, test
 and measured. Commit under your own name, so the history agrees with this. Every
 member must still be able to explain every part._
 
+| Team Member | Contributions |
+|---|---|
 | Maddison Barnwell | etpt.py code, README, DESIGN Q1,2,& 8, filled in AI_USE sections (except for where Ainslee logged her usage), debugged both files, and ANALYSIS |
 | Ainslee Davenport | transport_etpt.py, DESIGN Q3-7, logged AI usage, debugged both files |
 
