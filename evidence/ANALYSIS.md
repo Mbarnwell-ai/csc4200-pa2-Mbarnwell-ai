@@ -41,6 +41,7 @@ The loss-0 curve grows quickly until w = 32 then slows down and peaks at w = 64 
 |32|3938|
 |64|3938|
 |128|3938|
+
 The loss-0 curve matches the min(W x stop-and-wait goodput, bottleneck capacity for file data) w_fill_segments is 29.85, which is right before it stops growing quickly at 32. Plateau is 89.18% of the capacity line. The rest is lost to headers, traffic delays, and jitters in timing.
 
 ## Q3. Stop-and-wait
