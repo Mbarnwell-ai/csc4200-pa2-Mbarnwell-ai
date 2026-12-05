@@ -20,10 +20,6 @@ To use checksum_test.py, make sure you call it from inside the src folder, so py
 
 ## What works and what does not
 
-_Be specific and honest. Paste the `Execution: N / 30 points` and `Build and
-repository: N / 10` lines from `make check`. List any test that fails and what
-you believe the cause is. Known limitations go here, not in a footnote. An
-honest "S10 fails because ..." earns more than silence._
 ```
 ETP-T self-check 1.1 (2026-11-09)  --  /home/student/csc4200-work/csc4200-pa2-Mbarnwell-ai
 
@@ -69,9 +65,6 @@ Sometimes S06 will fail due to jitter caused by calling the sockets and python A
 
 ## Who did what
 
-_One short paragraph or table per member: what each of you designed, wrote, tested
-and measured. Commit under your own name, so the history agrees with this. Every
-member must still be able to explain every part._
 
 | Team Member | Contributions |
 |---|---|
@@ -101,8 +94,7 @@ part of it — code, documents and evidence — and each of us can explain any l
 it to the instructor or GTA. Each of us is responsible for its correctness,
 including any part a generative AI tool helped us produce. Our use of AI tools is
 disclosed in full in `AI_USE.md`. The capture and measurements in `evidence/` come
-from our own programs, run by us. _Every member signs on a line of their own;
-add a line for each member._
+from our own programs, run by us.
 
 **Signed:** Maddison Barnwell  **Date:** 12-4-2026
 **Signed:** Ainslee Davenport  **Date:** 12-4-2026
