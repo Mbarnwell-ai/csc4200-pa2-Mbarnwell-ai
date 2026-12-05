@@ -8,7 +8,7 @@
 
 > The author acknowledges the utilization of Gemini, a language model
 > developed by Google, in the preparation of this assignment. Gemini
-> was employed in the following manner(s) within this assignment: debugging etpt.py and transport_etpt.py along with confirming they meet specifications, understanding checksum,  _[for example:
+> was employed in the following manner(s) within this assignment: debugging etpt.py and transport_etpt.py along with confirming they meet specifications, understanding checksum, Wireshark steps for the capture, checking DI  _[for example:
 > explaining RFC 6298; reviewing my window code; debugging a timer;
 > suggesting test cases; editing DESIGN.md for clarity]_.
 
@@ -28,6 +28,7 @@ _List each file and function (or document section) that still contains code or
 text an AI tool generated, even after you edited it. If none, say none._
 I did not copy and paste any code, but I did change my code to match suggestions.
 etpt.py
+transport_etpt.py
 
 ## 5. One thing the AI got wrong — or how you checked it
 
