@@ -24,8 +24,8 @@
 ## 4. Where AI-produced material remains
 
 I did not copy and paste any code, but I did change my code to match suggestions.
-etpt.py
-transport_etpt.py
+-etpt.py
+-transport_etpt.py
 
 ## 5. One thing the AI got wrong — or how you checked it
 
