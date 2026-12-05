@@ -32,6 +32,7 @@ ETP-T needs a checksum to validate its own structure, not only did it arrive int
 
 The loss-0 curve grows quickly until w = 32 then slows down and peaks at w = 64 then decreases. It stops growing at w=64.
 |w|min(W x 131.96, 3938)|
+|--|--|
 |1|131.96|
 |2|263.92|
 |4|527.84|
